@@ -290,10 +290,11 @@ export default function FreestyleScreen() {
   }, [selectedPlan]);
 
   const handleOpenCopyDialog = useCallback(() => {
+    if (user?.id) loadPlans(user.id);
     setCopyStep('plan');
     setSelectedPlan(null);
     setCopyDialogVisible(true);
-  }, []);
+  }, [user?.id, loadPlans]);
 
   const handleSelectPlan = useCallback((plan: WorkoutPlan) => {
     setSelectedPlan(plan);
@@ -401,10 +402,11 @@ export default function FreestyleScreen() {
   }, [selectedDietPlan]);
 
   const handleOpenCopyMealDialog = useCallback(() => {
+    if (user?.id) loadPlans(user.id);
     setCopyMealStep('plan');
     setSelectedDietPlan(null);
     setCopyMealDialogVisible(true);
-  }, []);
+  }, [user?.id, loadPlans]);
 
   const handleSelectDietPlan = useCallback((plan: DietPlan) => {
     setSelectedDietPlan(plan);
