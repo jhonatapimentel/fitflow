@@ -602,9 +602,12 @@ export const useWorkoutStore = create<WorkoutState>((set, get) => ({
       const db = await getDatabase();
       await db.runAsync('DELETE FROM plan_exercises WHERE plan_id = ?', [planId]);
       await db.runAsync('DELETE FROM workout_plans WHERE id = ?', [planId]);
+      await db.runAsync("DELETE FROM active_plans WHERE plan_id = ? AND plan_type = 'workout'", [planId]);
+      const { activeWorkoutId } = get();
       set((state) => ({
         customWorkouts: state.customWorkouts.filter((w) => w.id !== planId),
         presetWorkouts: state.presetWorkouts.filter((w) => w.id !== planId),
+        activeWorkoutId: activeWorkoutId === planId ? null : activeWorkoutId,
       }));
     } catch (error) {
       console.error('Delete workout error:', error);
@@ -616,9 +619,12 @@ export const useWorkoutStore = create<WorkoutState>((set, get) => ({
       const db = await getDatabase();
       await db.runAsync('DELETE FROM diet_meals WHERE plan_id = ?', [planId]);
       await db.runAsync('DELETE FROM diet_plans WHERE id = ?', [planId]);
+      await db.runAsync("DELETE FROM active_plans WHERE plan_id = ? AND plan_type = 'diet'", [planId]);
+      const { activeDietId } = get();
       set((state) => ({
         customDiets: state.customDiets.filter((d) => d.id !== planId),
         presetDiets: state.presetDiets.filter((d) => d.id !== planId),
+        activeDietId: activeDietId === planId ? null : activeDietId,
       }));
     } catch (error) {
       console.error('Delete diet error:', error);
