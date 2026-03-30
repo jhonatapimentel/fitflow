@@ -524,9 +524,19 @@ export default function ExerciseExecutionScreen() {
             {history.length === 0 ? (
               <Text style={styles.noHistoryText}>{t('execution.noHistory')}</Text>
             ) : (
-              history.map((h) => (
-                <HistoryCard key={h.entryItemId} item={h} isometric={isometricMode} t={t} c={c} styles={styles} />
-              ))
+              <>
+                {history.map((h) => (
+                  <HistoryCard key={h.entryItemId} item={h} isometric={isometricMode} t={t} c={c} styles={styles} />
+                ))}
+                <Pressable
+                  style={styles.viewFullHistoryBtn}
+                  onPress={() => router.push({ pathname: '/exercise/history', params: { name: currentItem?.name } })}
+                >
+                  <MaterialCommunityIcons name="history" size={16} color={c.primary} />
+                  <Text style={styles.viewFullHistoryText}>{t('execution.viewFullHistory')}</Text>
+                  <MaterialCommunityIcons name="chevron-right" size={18} color={c.primary} />
+                </Pressable>
+              </>
             )}
           </View>
         )}
@@ -1172,6 +1182,19 @@ function createStyles(c: ColorScheme) {
       fontSize: 12,
       fontWeight: '600',
       color: c.text,
+    },
+    viewFullHistoryBtn: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 6,
+      paddingVertical: 10,
+      marginTop: 4,
+    },
+    viewFullHistoryText: {
+      fontSize: 13,
+      fontWeight: '600',
+      color: c.primary,
     },
 
     // ── Timer Bar (bottom) ──

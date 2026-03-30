@@ -203,7 +203,11 @@
     "intensityModerate": "Moderado",
     "intensityHeavy": "Pesado",
     "isometric": "Isométrico",
-    "seconds": "Segundos"
+    "seconds": "Segundos",
+    "fullHistory": "Histórico completo",
+    "viewFullHistory": "Ver histórico completo",
+    "record": "registro",
+    "records": "registros"
   },
   "cardio": {
     "title": "Cardio",
