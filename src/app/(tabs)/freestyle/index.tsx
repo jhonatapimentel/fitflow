@@ -798,12 +798,7 @@ export default function FreestyleScreen() {
           </View>
           <Text style={styles.appBarBrand}>FitFlow</Text>
         </View>
-        <IconButton
-          icon="cog"
-          size={22}
-          iconColor={c.textSecondary}
-          onPress={() => router.push('/settings')}
-        />
+        <View />
       </View>
 
       <FlatList

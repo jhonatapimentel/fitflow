@@ -395,3 +395,4 @@ Acessível via ícone de engrenagem no header da **Home** ou via tab na navegaç
 11. [ ] Testes e polimento
 12. [ ] Build e publicação (EAS Build)
 13. [ ] (pós-validação) Integrar RevenueCat e ativar paywall
+14. [ ] Compartilhamento de progresso (share-progress) — tela já existe, reativar ícone nas tabs

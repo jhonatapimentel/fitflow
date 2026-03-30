@@ -10,7 +10,6 @@ import {
 import {
   Text,
   Button,
-  IconButton,
   Dialog,
   Portal,
   TextInput,
@@ -723,22 +722,7 @@ export default function HomeScreen() {
             <Text style={styles.headerBrand}>FitFlow</Text>
           </View>
         </View>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-          <IconButton
-            icon="share-variant-outline"
-            size={22}
-            iconColor={c.textSecondary}
-            onPress={() => router.push('/share-progress')}
-            style={styles.headerBtn}
-          />
-          <IconButton
-            icon="cog"
-            size={22}
-            iconColor={c.textSecondary}
-            onPress={() => router.push('/settings')}
-            style={styles.headerBtn}
-          />
-        </View>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }} />
       </View>
 
       <ScrollView
