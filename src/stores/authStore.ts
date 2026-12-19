@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Crypto from 'expo-crypto';
 import { getDatabase } from '../db/database';
 
 const SESSION_KEY = 'fitflow_user_id';
@@ -59,6 +60,25 @@ function rowToUser(row: UserRow): User {
 
 const SELECT_USER = 'SELECT id, name, email, height, sex, favorite_badges, profile_photo FROM users';
 
+const HASH_PREFIX = 'sha256$';
+
+function toHex(bytes: Uint8Array): string {
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function hashPassword(password: string, salt = toHex(Crypto.getRandomBytes(16))): Promise<string> {
+  const digest = await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, salt + password);
+  return `${HASH_PREFIX}${salt}$${digest}`;
+}
+
+async function verifyPassword(password: string, stored: string): Promise<boolean> {
+  if (stored.startsWith(HASH_PREFIX)) {
+    const salt = stored.slice(HASH_PREFIX.length).split('$')[0];
+    return (await hashPassword(password, salt)) === stored;
+  }
+  return stored !== '' && btoa(password) === stored;
+}
+
 export const useAuthStore = create<AuthState>((set) => ({
   user: null,
   isAuthenticated: false,
@@ -96,13 +116,16 @@ export const useAuthStore = create<AuthState>((set) => ({
   login: async (email: string, password: string): Promise<boolean> => {
     try {
       const db = await getDatabase();
-      const passwordHash = btoa(password);
-      const row = await db.getFirstAsync<UserRow>(
-        `${SELECT_USER} WHERE email = ? AND password_hash = ?`,
-        [email, passwordHash]
+      const row = await db.getFirstAsync<UserRow & { password_hash: string }>(
+        `SELECT id, name, email, height, sex, favorite_badges, profile_photo, password_hash FROM users WHERE email = ?`,
+        [email]
       );
 
-      if (!row) return false;
+      if (!row || !(await verifyPassword(password, row.password_hash))) return false;
+
+      if (!row.password_hash.startsWith(HASH_PREFIX)) {
+        await db.runAsync('UPDATE users SET password_hash = ? WHERE id = ?', [await hashPassword(password), row.id]);
+      }
 
       await AsyncStorage.setItem(SESSION_KEY, String(row.id));
       set({ user: rowToUser(row), isAuthenticated: true });
@@ -116,7 +139,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   register: async (name: string, email: string, password: string): Promise<boolean> => {
     try {
       const db = await getDatabase();
-      const passwordHash = btoa(password);
+      const passwordHash = await hashPassword(password);
       const now = new Date().toISOString();
 
       const existing = await db.getFirstAsync<{ id: number }>(
