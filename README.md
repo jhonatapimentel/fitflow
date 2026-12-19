@@ -71,14 +71,6 @@ npm run web        # versão web
 npm run build:apk  # gera o APK de release
 ```
 
-## 🤖 Desenvolvido com IA
-
-Este projeto foi construído com **desenvolvimento assistido por IA** (Claude Code), guiado por documentação:
-
-- [`PRD.md`](PRD.md) e [`PRD-v1.1.md`](PRD-v1.1.md): requisitos do produto, telas, critérios de aceite e roadmap
-- [`CLAUDE.md`](CLAUDE.md): stack, convenções e regras de trabalho do agente
-- [`docs/superpowers/specs`](docs/superpowers/specs): especificações de design
-
 ---
 
 Feito por [Jhonata Pimentel](https://github.com/jhonatapimentel) · [LinkedIn](https://www.linkedin.com/in/jhonatareis/)
